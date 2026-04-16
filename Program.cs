@@ -1,32 +1,54 @@
 ﻿internal class Program
 {
+
     private static void Main(string[] args)
     {
-        Console.WriteLine("RANGO DE ESTUDIANTES");
-        Console.WriteLine("Ingrese una letra (A, B, C, D y F");
-        char letra = Char.ToUpper(Console.ReadKey().KeyChar);
-        Console.WriteLine();
+        Console.WriteLine("Escriba dos valores numericos: ");
+        double num1 = Convert.ToDouble(Console.ReadLine());
+        double num2 = Convert.ToDouble(Console.ReadLine());
 
-        switch (letra)
+        Console.WriteLine("\n*** MENU PRINCIPAL");
+        Console.WriteLine("1-SUMA");
+        Console.WriteLine("2-RESTA");
+        Console.WriteLine("3-MULTIPLICACION");
+        Console.WriteLine("4-DIVISION");
+        Console.WriteLine("5-SALIR");
+        Console.WriteLine("DIGITE EL VALOR SEGUN SEA LA OP [ ]");
+        int opc = Convert.ToInt32(Console.ReadLine());
+
+        //Evaluar son switch
+        string msj = "";
+        double result = 0;
+        switch (opc)
         {
-            case 'A':
-                Console.WriteLine("EXCELENTE");
+            case 1:
+                msj = "\nLa\nsuma es: ";
+                result = num1 + num2;
                 break;
-            case 'B':
-                Console.WriteLine("BUENO");
+            case 2:
+                msj = "\nLa\nresta es: ";
+                result = num1 - num2;
                 break;
-            case 'C':
-                Console.WriteLine("REGULAR");
+            case 3:
+                msj = "\nLa\nmulti es: ";
+                result = num1 * num2;
                 break;
-            case 'D':
-                Console.WriteLine("DEFICIENTE");
+            case 4:
+                msj = "\nLa\ndivision es: ";
+                result = num1 / num2;
                 break;
-            case 'F':
-                Console.WriteLine("REPROBADO");
+            case 5:
+                msj = "SALIENDO... ";
                 break;
+
             default:
-                Console.WriteLine("Escriba una letra valida!!");
+                msj = "DIJITE UNA OPCION VALIDA";
                 break;
         }
+        Console.Clear();
+        Console.BackgroundColor = ConsoleColor.Green;
+        Console.WriteLine(msj);
+        Console.WriteLine(result);
     }
+  
 }
